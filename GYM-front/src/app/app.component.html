@@ -1,0 +1,31 @@
+<div [class.layout]="authService.isLoggedIn()">
+
+  <aside class="sidebar" *ngIf="authService.isLoggedIn()">
+    <div class="brand">
+
+      <div class="sidebar-brand">
+            <img src="assets/gym-logo.png" alt="Gym Champions Logo" class="sidebar-logo" />
+            <span class="sidebar-brand-title"></span>
+        </div>
+
+    </div>
+
+    <nav>
+      <a routerLink="/users" routerLinkActive="active" *ngIf="authService.hasRole('ADMIN')">Users</a>
+      <a routerLink="/trainers" routerLinkActive="active">Trainers</a>
+      <a routerLink="/members" routerLinkActive="active" *ngIf="authService.hasRole('ADMIN', 'TRAINER')">Members</a>
+      <a routerLink="/memberships" routerLinkActive="active">Memberships</a>
+    </nav>
+
+    <div class="sidebar-footer">
+      <div class="user-name">{{ authService.getUser()?.username }}</div>
+      <div class="user-role">{{ authService.getRole() }}</div>
+      <button class="logout" (click)="logout()">Logout</button>
+    </div>
+  </aside>
+
+  <main [class.content]="authService.isLoggedIn()">
+    <router-outlet></router-outlet>
+  </main>
+
+</div>

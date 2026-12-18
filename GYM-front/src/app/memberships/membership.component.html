@@ -1,0 +1,72 @@
+<div class="page">
+
+  <div class="page-header">
+    <h1>Memberships <span class="count">{{ filteredListOfMemberships.length }}</span></h1>
+    <input class="search" placeholder="Search..." [(ngModel)]="searchText" />
+  </div>
+
+  <div class="card">
+    <h2>{{ editingId !== null ? 'Edit Membership' : 'Add Membership' }}</h2>
+    <div class="form-grid">
+      <input placeholder="Type (e.g. Monthly)" [(ngModel)]="form.membershipType" />
+      <input type="number" placeholder="Price" [(ngModel)]="form.price" />
+      <label>Start date
+        <input type="date" [(ngModel)]="form.startDate" />
+      </label>
+      <label>End date
+        <input type="date" [(ngModel)]="form.endDate" />
+      </label>
+      <input placeholder="Status (ACTIVE / EXPIRED)" [(ngModel)]="form.status" />
+      <input type="number" placeholder="Member ID" [(ngModel)]="form.memberId" />
+    </div>
+    <div class="form-actions">
+      <button class="btn btn-primary" (click)="save()">{{ editingId !== null ? 'Update' : 'Add' }} Membership</button>
+      <button class="btn btn-light" *ngIf="editingId !== null" (click)="cancelEdit()">Cancel</button>
+    </div>
+    <p class="error" *ngIf="errorMessage">{{ errorMessage }}</p>
+  </div>
+
+  <div class="card">
+    <div class="filter-row">
+      <input type="number" placeholder="Filter by Member ID" [(ngModel)]="memberIdFilter" />
+      <button class="btn btn-primary" (click)="filterByMemberId()" [disabled]="memberIdFilter === null">Filter</button>
+      <button class="btn btn-light" (click)="showAll()">Show all</button>
+    </div>
+
+    <div class="table-wrap" *ngIf="filteredListOfMemberships.length > 0">
+      <table>
+        <thead>
+          <tr>
+            <th>ID</th>
+            <th>Type</th>
+            <th>Price</th>
+            <th>Start Date</th>
+            <th>End Date</th>
+            <th>Status</th>
+            <th>Member ID</th>
+            <th>Actions</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr *ngFor="let membership of filteredListOfMemberships">
+            <td>{{membership.id}}</td>
+            <td>{{membership.membershipType}}</td>
+            <td>{{membership.price}}</td>
+            <td>{{membership.startDate}}</td>
+            <td>{{membership.endDate}}</td>
+            <td>
+              <span class="badge" [class.badge-green]="membership.status === 'ACTIVE'">{{membership.status}}</span>
+            </td>
+            <td>{{membership.memberId}}</td>
+            <td>
+              <button class="btn btn-edit" (click)="startEdit(membership)">Edit</button>
+              <button class="btn btn-danger" (click)="deleteMembership(membership.id!)">Delete</button>
+            </td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="empty" *ngIf="filteredListOfMemberships.length === 0">No memberships found.</p>
+  </div>
+
+</div>

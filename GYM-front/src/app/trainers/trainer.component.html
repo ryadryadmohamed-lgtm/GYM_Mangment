@@ -1,0 +1,51 @@
+<div class="page">
+
+  <div class="page-header">
+    <h1>Trainers <span class="count">{{ filteredListOfTrainers.length }}</span></h1>
+    <input class="search" placeholder="Search..." [(ngModel)]="searchText" />
+  </div>
+
+  <div class="card" *ngIf="canEdit">
+    <h2>{{ editingId !== null ? 'Edit Trainer' : 'Add Trainer' }}</h2>
+    <div class="form-grid">
+      <input placeholder="Specialization" [(ngModel)]="form.specialization" />
+      <input placeholder="Phone" [(ngModel)]="form.phone" />
+      <input type="number" placeholder="User ID" [(ngModel)]="form.userId" />
+    </div>
+    <div class="form-actions">
+      <button class="btn btn-primary" (click)="save()">{{ editingId !== null ? 'Update' : 'Add' }} Trainer</button>
+      <button class="btn btn-light" *ngIf="editingId !== null" (click)="cancelEdit()">Cancel</button>
+    </div>
+    <p class="error" *ngIf="errorMessage">{{ errorMessage }}</p>
+  </div>
+
+  <div class="card">
+    <div class="table-wrap" *ngIf="filteredListOfTrainers.length > 0">
+      <table>
+        <thead>
+          <tr>
+            <th>ID</th>
+            <th>Specialization</th>
+            <th>Phone</th>
+            <th>User ID</th>
+            <th *ngIf="canEdit">Actions</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr *ngFor="let trainer of filteredListOfTrainers">
+            <td>{{trainer.id}}</td>
+            <td>{{trainer.specialization}}</td>
+            <td>{{trainer.phone}}</td>
+            <td>{{trainer.userId}}</td>
+            <td *ngIf="canEdit">
+              <button class="btn btn-edit" (click)="startEdit(trainer)">Edit</button>
+              <button class="btn btn-danger" (click)="deleteTrainer(trainer.id!)">Delete</button>
+            </td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="empty" *ngIf="filteredListOfTrainers.length === 0">No trainers found.</p>
+  </div>
+
+</div>

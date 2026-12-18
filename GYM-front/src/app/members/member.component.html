@@ -1,0 +1,71 @@
+<div class="page">
+
+  <div class="page-header">
+    <h1>Members <span class="count">{{ filteredListOfMembers.length }}</span></h1>
+    <input class="search" placeholder="Search..." [(ngModel)]="searchText" /> 
+  </div>
+
+  <div class="card">
+    <h2>{{ editingId !== null ? 'Edit Member' : 'Add Member' }}</h2>
+    <div class="form-grid">
+      <input placeholder="Phone" [(ngModel)]="form.phone" />
+      <input placeholder="Address" [(ngModel)]="form.address" />
+      <label>Date of birth
+        <input type="date" [(ngModel)]="form.dateOfBirth" />
+      </label>
+      <input type="number" placeholder="User ID" [(ngModel)]="form.userId" />
+      <input type="number" placeholder="Trainer ID (optional)" [(ngModel)]="form.trainerId" />
+    </div>
+    <div class="form-actions">
+      <button class="btn btn-primary" (click)="save()">{{ editingId !== null ? 'Update' : 'Add' }} Member</button>
+      <button class="btn btn-light" *ngIf="editingId !== null" (click)="cancelEdit()">Cancel</button>
+    </div>
+    <p class="error" *ngIf="errorMessage">{{ errorMessage }}</p>
+  </div>
+
+  <div class="card">
+    <div class="filter-row">
+      <input type="number" placeholder="Filter by Trainer ID" [(ngModel)]="trainerFilter" />
+      <button class="btn btn-primary" (click)="applyFilter()" [disabled]="trainerFilter === null">Filter</button>
+      <button class="btn btn-light" (click)="clearFilter()">Show all</button>
+    </div>
+
+    <div class="table-wrap" *ngIf="filteredListOfMembers.length > 0">
+      <table>
+        <thead>
+          <tr>
+            <th>ID</th>
+            <th>Phone</th>
+            <th>Address</th>
+            <th>Date of Birth</th>
+            <th>User ID</th>
+            <th>Trainer ID</th>
+            <th>Actions</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr *ngFor="let member of filteredListOfMembers">
+            <td>{{member.id}}</td>
+            <td>{{member.phone}}</td>
+            <td>{{member.address}}</td>
+            <td>{{member.dateOfBirth}}</td>
+            <td>{{member.userId}}</td>
+            <td>{{member.trainerId}}</td>
+            <td>
+              <button class="btn btn-edit" (click)="startEdit(member)">Edit</button>
+              <button class="btn btn-danger" (click)="deleteMember(member.id!)">Delete</button>
+            </td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="empty" *ngIf="filteredListOfMembers.length === 0">No members found.</p>
+
+    <div class="pager" *ngIf="trainerFilter !== null && totalPages > 1">
+      <button class="btn btn-light" (click)="previousPage()" [disabled]="pageNumber === 0">Previous</button>
+      <span>Page {{pageNumber + 1}} / {{totalPages}}</span>
+      <button class="btn btn-light" (click)="nextPage()" [disabled]="pageNumber + 1 >= totalPages">Next</button>
+    </div>
+  </div>
+
+</div>
